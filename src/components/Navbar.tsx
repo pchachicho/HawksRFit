@@ -68,6 +68,15 @@ function Navbar() {
           </li>
           <li>
             <Link
+              to="/profile"
+              className={`${isActive("/profile")} hover:text-slate-900`}
+              title="View your profile"
+            >
+              Profile
+            </Link>
+          </li>
+          <li>
+            <Link
               to="/login"
               className={`${isActive("/login")} hover:text-slate-900`}
               title="Log in to HawksRFit"
