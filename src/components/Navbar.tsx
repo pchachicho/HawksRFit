@@ -55,10 +55,10 @@ function Navbar() {
 
   return (
     <nav
-      className="w-full border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
+      className="w-full overflow-hidden border-b border-[#0A4A6B] bg-[#003057] shadow-sm"
       aria-label="Main navigation"
     >
-      <div className="flex h-20 w-full items-stretch gap-4">
+      <div className="flex h-20 w-full items-stretch">
         <Link
           to="/"
           className={
@@ -122,14 +122,14 @@ function Navbar() {
 
         {/* Right-side authenticated menu (profile icon + dropdown actions). */}
         {isLoggedIn && (
-          <div className="relative z-40 self-center" ref={menuRef}>
+          <div className="relative z-40 flex justify-end" ref={menuRef}>
             <button
               type="button"
               title="Open profile menu"
               aria-label="Open profile menu"
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center -mr-4 ${
+              className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center ${
                 isOnProfileRoute ? "uncw-skew-nav-link-active" : ""
               }`}
             >
@@ -205,7 +205,7 @@ function Navbar() {
         {!isLoggedIn && (
           <Link
             to="/login"
-            className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center -mr-4 ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
+            className={`uncw-skew-nav-link uncw-skew-nav-link-login self-center ${isActive("/login") ? "uncw-skew-nav-link-active" : ""}`}
             title="Log in to HawksRFit"
           >
             <span className="uncw-skew-nav-link-label">Login</span>
