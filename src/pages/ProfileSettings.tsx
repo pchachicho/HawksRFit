@@ -7,7 +7,6 @@ import type {
   ThemeModeSetting,
   UserProfile,
   UserSettings,
-  WorkoutUnitSetting,
 } from "../models/settings.model";
 import {
   changeUserPassword,
@@ -202,7 +201,25 @@ export default function ProfileSettingsPage() {
     setSavingSection("account");
 
     try {
-      const updated = await updateUserProfile(userId, profileDraft);
+      const payload = (
+        Object.keys(profileDraft) as Array<keyof ProfileDraft>
+      ).reduce((acc, key) => {
+        if (profileDraft[key] !== initialProfile[key]) {
+          return { ...acc, [key]: profileDraft[key] };
+        }
+        return acc;
+      }, {} as Partial<ProfileDraft>);
+
+      if (Object.keys(payload).length === 0) {
+        setSectionStatus(
+          "account",
+          "success",
+          "Account settings are up to date.",
+        );
+        return;
+      }
+
+      const updated = await updateUserProfile(userId, payload);
       const normalized: ProfileDraft = {
         firstName: updated.firstName,
         lastName: updated.lastName,
@@ -477,19 +494,6 @@ export default function ProfileSettingsPage() {
                 }
               />
             </label>
-            <label className="text-sm text-[var(--uncw-text)] md:col-span-2">
-              Bio
-              <textarea
-                className="uncw-input min-h-24"
-                value={profileDraft.bio ?? ""}
-                onChange={(event) =>
-                  setProfileDraft((prev) => ({
-                    ...prev,
-                    bio: event.target.value,
-                  }))
-                }
-              />
-            </label>
           </div>
           {statusBySection.account && (
             <p
@@ -704,36 +708,20 @@ export default function ProfileSettingsPage() {
               onClick={() =>
                 saveSettingsFields(
                   "workout",
-                  ["units", "defaultWorkoutSplit"],
+                  ["defaultWorkoutSplit"],
                   "Workout preferences saved.",
                 )
               }
               className="uncw-btn-primary"
               disabled={
-                !isSectionDirty(["units", "defaultWorkoutSplit"]) ||
+                !isSectionDirty(["defaultWorkoutSplit"]) ||
                 savingSection === "workout"
               }
             >
               {savingSection === "workout" ? "Saving..." : "Save section"}
             </button>
           </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <label className="text-sm text-[var(--uncw-text)]">
-              Units
-              <select
-                className="uncw-input"
-                value={settingsDraft.units}
-                onChange={(event) =>
-                  setSettingsDraft((prev) => ({
-                    ...prev,
-                    units: event.target.value as WorkoutUnitSetting,
-                  }))
-                }
-              >
-                <option value="IMPERIAL">Imperial (lbs)</option>
-                <option value="METRIC">Metric (kg)</option>
-              </select>
-            </label>
+          <div className="mt-4 grid gap-4">
             <label className="text-sm text-[var(--uncw-text)]">
               Default workout split
               <input
