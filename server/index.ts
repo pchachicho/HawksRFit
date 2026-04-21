@@ -801,6 +801,12 @@ app.patch("/api/users/:id/settings", async (req, res) => {
   } = {};
 
   if (themeMode !== undefined) {
+    if (typeof themeMode !== "string") {
+      res
+        .status(400)
+        .json({ error: "themeMode must be one of LIGHT, DARK, or SYSTEM." });
+      return;
+    }
     const normalizedThemeMode = themeMode.toUpperCase() as
       | "DARK"
       | "LIGHT"
@@ -835,6 +841,10 @@ app.patch("/api/users/:id/settings", async (req, res) => {
     updateData.quietHoursEnabled = quietHoursEnabled;
   }
   if (units !== undefined) {
+    if (typeof units !== "string") {
+      res.status(400).json({ error: "units must be IMPERIAL or METRIC." });
+      return;
+    }
     const normalizedUnits = units.toUpperCase() as "IMPERIAL" | "METRIC";
     if (!unitValues.has(normalizedUnits)) {
       res.status(400).json({ error: "units must be IMPERIAL or METRIC." });
@@ -843,6 +853,10 @@ app.patch("/api/users/:id/settings", async (req, res) => {
     updateData.units = normalizedUnits;
   }
   if (defaultWorkoutSplit !== undefined) {
+    if (typeof defaultWorkoutSplit !== "string") {
+      res.status(400).json({ error: "defaultWorkoutSplit must be a string." });
+      return;
+    }
     if (!defaultWorkoutSplit.trim()) {
       res.status(400).json({ error: "defaultWorkoutSplit cannot be empty." });
       return;
@@ -850,6 +864,12 @@ app.patch("/api/users/:id/settings", async (req, res) => {
     updateData.defaultWorkoutSplit = defaultWorkoutSplit.trim();
   }
   if (profileVisibility !== undefined) {
+    if (typeof profileVisibility !== "string") {
+      res.status(400).json({
+        error: "profileVisibility must be PUBLIC, FRIENDS, or PRIVATE.",
+      });
+      return;
+    }
     const normalizedVisibility = profileVisibility.toUpperCase() as
       | "PUBLIC"
       | "FRIENDS"
@@ -942,6 +962,10 @@ app.patch("/api/users/:id/profile", async (req, res) => {
   } = {};
 
   if (firstName !== undefined) {
+    if (typeof firstName !== "string") {
+      res.status(400).json({ error: "First name must be a string." });
+      return;
+    }
     if (!firstName.trim()) {
       res.status(400).json({ error: "First name cannot be empty." });
       return;
@@ -950,6 +974,10 @@ app.patch("/api/users/:id/profile", async (req, res) => {
   }
 
   if (lastName !== undefined) {
+    if (typeof lastName !== "string") {
+      res.status(400).json({ error: "Last name must be a string." });
+      return;
+    }
     if (!lastName.trim()) {
       res.status(400).json({ error: "Last name cannot be empty." });
       return;
@@ -958,14 +986,32 @@ app.patch("/api/users/:id/profile", async (req, res) => {
   }
 
   if (displayName !== undefined) {
-    updateData.displayName = displayName.trim() || null;
+    if (displayName === null) {
+      updateData.displayName = null;
+    } else if (typeof displayName !== "string") {
+      res.status(400).json({ error: "Display name must be a string or null." });
+      return;
+    } else {
+      updateData.displayName = displayName.trim() || null;
+    }
   }
 
   if (bio !== undefined) {
-    updateData.bio = bio.trim() || null;
+    if (bio === null) {
+      updateData.bio = null;
+    } else if (typeof bio !== "string") {
+      res.status(400).json({ error: "Bio must be a string or null." });
+      return;
+    } else {
+      updateData.bio = bio.trim() || null;
+    }
   }
 
   if (email !== undefined) {
+    if (typeof email !== "string") {
+      res.status(400).json({ error: "Email must be a string." });
+      return;
+    }
     const normalizedEmail = normalizeUncwEmail(email);
     if (!normalizedEmail) {
       res.status(400).json({ error: "Email must end in @uncw.edu." });
