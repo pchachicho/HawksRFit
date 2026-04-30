@@ -818,14 +818,15 @@ app.post("/api/auth/login", async (req, res) => {
     return;
   }
 
-  if (!user.emailVerifiedAt) {
-    res.status(403).json({
-      error:
-        "Please verify your email before logging in. Request a new verification email if needed.",
-      requiresEmailVerification: true,
-    });
-    return;
-  }
+  // TODO: Re-enable once AWS SES is out of sandbox mode
+  // if (!user.emailVerifiedAt) {
+  //   res.status(403).json({
+  //     error:
+  //       "Please verify your email before logging in. Request a new verification email if needed.",
+  //     requiresEmailVerification: true,
+  //   });
+  //   return;
+  // }
 
   res.json({
     user: {
