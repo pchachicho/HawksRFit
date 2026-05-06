@@ -160,26 +160,54 @@
 
 ---
 
-## Team Member 4 - Template
+## Team Member 4 - Caleb Joines
 
 ### User Story Under Test
 
-**Issue #<id>** — *<user story title>*
+**Issue #93** — *As a HawkFit user, I want to create workouts with valid muscle group selections and training dates so I can log accurate sessions.*
 
 **Acceptance Criteria:**
-- <criterion 1>
-- <criterion 2>
-- <criterion 3>
+- The user can create a workout that contains only a single muscle group.
+- The user can create a workout that includes exercises from multiple different muscle groups.
+- The system prevents workout creation when no exercises are selected and displays a validation error.
+- The user can select a past date for a workout.
 
 ### Test Cases
 
 | Field | Details |
 |---|---|
-| **TC-XX** | <test case name> |
-| Preconditions | <what must be true first> |
-| Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result | <expected behavior> |
-| Actual result | <actual behavior> |
+| **TC-01** | Create a workout with a single muscle group |
+| Preconditions | User is logged in and on the workout creation screen |
+| Steps to reproduce / input | 1. Select a single muscle group such as `Chest`<br>2. Add one or more exercises for that group<br>3. Save the workout |
+| Expected result | Workout is created successfully and contains only the selected muscle group exercises |
+| Actual result | <actual behavior> | Workout is successfully created only using the selected muscle group exercises.
+| **Pass / Fail** | **Pass/Fail** |
+
+| Field | Details |
+|---|---|
+| **TC-02** | Create a workout with multiple muscle groups |
+| Preconditions | User is logged in and on the workout creation screen |
+| Steps to reproduce / input | 1. Add exercises from multiple groups such as `Back`, `Biceps`, and `Shoulders`<br>2. Confirm the selected exercises span different groups<br>3. Save the workout |
+| Expected result | Workout is created successfully and includes exercises from all selected muscle groups |
+| Actual result | <actual behavior> | Workout is created successfully and includes exercises from all selected muscle groups.
+| **Pass / Fail** | **Pass/Fail** |
+
+| Field | Details |
+|---|---|
+| **TC-03** | Attempt to create an empty workout |
+| Preconditions | User is logged in and on the workout creation screen |
+| Steps to reproduce / input | 1. Open the workout creation form<br>2. Do not add any exercises<br>3. Attempt to save the workout |
+| Expected result | The system rejects the save and displays a validation error requiring at least one exercise |
+| Actual result | <actual behavior> | The system rejects the save and states that at least one workout needs to be added.
+| **Pass / Fail** | **Pass/Fail** |
+
+| Field | Details |
+|---|---|
+| **TC-04** | Create a workout with a past date |
+| Preconditions | User is logged in and on the workout creation screen |
+| Steps to reproduce / input | 1. Select a valid past date for the workout<br>2. Add one or more exercises<br>3. Save the workout |
+| Expected result | Workout is unable to be created stating that a workout cannot be created for a past date.
+| Actual result | <actual behavior> | Workout is created, not displaying any errors. 
 | **Pass / Fail** | **Pass/Fail** |
 
 ---
