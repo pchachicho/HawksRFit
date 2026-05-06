@@ -72,7 +72,7 @@
 
 ### User Story Enter PR From Profile Page
 
-**Issue #40** — *As a registered user, I want to enter my new PRs from the Profile Page.*
+**Issue #28** — *As a registered user, I want to enter my new PRs from the Profile Page.*
 
 **Acceptance Criteria:**
 - If the user is on the Profile page, they can enter a PR using a drop-down menu and an input menu then the system sends their PR to the database and displays it
