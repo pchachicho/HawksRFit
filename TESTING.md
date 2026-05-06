@@ -2,9 +2,9 @@
 
 ## Team Member 1 - Landen Ramsey
 
-### User Story Under Test
+### User Story Easy-to-use login and registration interface
 
-**Issue #40** — *US: Easy-to-use login and registration interface*
+**Issue #40** — *As a HawkFit user, I want the login and registration pages to be simple, clearly labeled, and easy to navigate so that I can quickly access or create an account without confusion or assistance.*
 
 **Acceptance Criteria:**
 - If a first-time user visits the login or registration page, all fields/buttons/instructions are clearly labeled and allow successful completion without external help.
