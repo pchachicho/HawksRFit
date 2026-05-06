@@ -136,28 +136,115 @@
 
 ---
 
-## Team Member 3 - Template
+## Team Member 3 - Bennett Marsee
 
 ### User Story Under Test
 
-**Issue #<id>** — *<user story title>*
+**Issue #23** — *User Story: Add a Friend by Entering User Information*
 
 **Acceptance Criteria:**
-- <criterion 1>
-- <criterion 2>
-- <criterion 3>
+- If the entered user information matches an existing user,
+When the user clicks the Add button,
+Then the system adds that user to the friends list and confirms success.
+- If the entered user information does not match any existing user,
+When the user clicks the Add button,
+Then the system displays a message and does not add a friend.
 
 ### Test Cases
 
 | Field | Details |
 |---|---|
-| **TC-XX** | <test case name> |
-| Preconditions | <what must be true first> |
-| Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result | <expected behavior> |
-| Actual result | <actual behavior> |
-| **Pass / Fail** | **Pass/Fail** |
+| **TC-01** | User enters another user's username to add them as a friend |
+| Preconditions | User is logged in |
+| Steps to reproduce / input | 1. `Select profile drop down menu`<br>2. `Enter friends username`<br>3. `Select Add Friend button` |
+| Expected result | System adds friend to friends list |
+| Actual result | `Friend added` |
+| **Pass / Fail** | **Pass** |
 
+| Field | Details |
+|---|---|
+| **TC-02** | User Attempts to remove friend |
+| Preconditions | User Logged in |
+| Steps to reproduce / input | 1. `Select profile drop down menu`<br>2.`Select Edit Profile`<br>3. `Select Add Friend button`<br>4.`Select remove friend` |
+| Expected result | Friend is removed from friends list |
+| Actual result | `Friend Removed` |
+| **Pass / Fail** | **Pass** |
+
+**Issue #7** — *User Story: View Live Rec Data on Home Page*
+
+**Acceptance Criteria:**
+- If the user loads the home page and the data source is available,
+When the page finishes loading,
+Then the system displays the updated data pulled from the external data source.
+- If the external data source is unavailable or returns an error,
+When the home page loads,
+Then the system displays a placeholder message instead of the live data.
+
+| Field | Details |
+|---|---|
+| **TC-03** | User selects the 'View More' button next to the Live Rec Data Preview |
+| Preconditions | Database is running |
+| Steps to reproduce / input | 1. `Select the Home button`<br>2.`Select the View More button` |
+| Expected result | User is navigated to the Live Rec Data screen |
+| Actual result | User is taken to the Live Rec Center Busyness screen |
+| **Pass / Fail** | **Pass** |
+
+**Issue #10** — *User Story: Navigate to Leaderboard Page*
+
+**Acceptance Criteria:**
+- If the user is on the home page,
+When they click the Leaderboard button,
+Then the system takes them to the Leaderboard page.
+- If the Leaderboard page fails to load,
+When the user clicks the Leaderboard button,
+Then the system displays an error message and remains on the home page.
+
+| Field | Details |
+|---|---|
+| **TC-04** | User selects the 'View More' button next to the Leaderboards |
+| Preconditions | Database is running |
+| Steps to reproduce / input | 1. `Select the Home button`<br>2.`Select the View More button` |
+| Expected result | User is navigated to the Leaderboards screen |
+| Actual result | User is taken to the Leaderboards screen |
+| **Pass / Fail** | **Pass** |
+
+**Issue #11** — *User Story: Navigate to Workout Creation Page*
+
+**Acceptance Criteria:**
+- If the user is on the home page,
+When they click the Workout Creation button,
+Then the system takes them to the Workout Creation page.
+- If the Workout Creation page fails to load,
+When the user clicks the Workout Creation button,
+Then the system displays an error message and remains on the home page.
+
+| Field | Details |
+|---|---|
+| **TC-05** | User selects the 'View More' button next to the Workout Split |
+| Preconditions | Database is running |
+| Steps to reproduce / input | 1. `Select the Home button`<br>2.`Select the View More button` |
+| Expected result | User is navigated to the Workout Split screen |
+| Actual result | User is taken to the Workout Split screen |
+| **Pass / Fail** | **Pass** |
+
+**Issue #206** — *User Story: Navigate to Rec Updates Page*
+
+**Acceptance Criteria:**
+- If the user is on the home page,
+When they click the Live Rec Busyness button,
+Then the system takes them to the Live Rec Busyness page.
+- If the Live Rec Busyness page fails to load,
+When the user clicks the Live Rec Busyness button,
+Then the system displays an error message and remains on the home page.
+
+| Field | Details |
+|---|---|
+| **TC-06** | User selects the 'View More' button next to the Rec Updates |
+| Preconditions | Database is running |
+| Steps to reproduce / input | 1. `Select the Home button`<br>2.`Select the View More button` |
+| Expected result | User is navigated to the Updates & Notices screen |
+| Actual result | User is taken to the Updates & Notices screen |
+| **Pass / Fail** | **Pass** |
 ---
 
 ## Team Member 4 - Template
