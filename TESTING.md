@@ -212,24 +212,70 @@
 
 ---
 
-## Team Member 5 - Template
+## Team Member 5 - Patrick
 
-### User Story Under Test
+### User Story Manage Profile Settings with Persisted User Data
 
-**Issue #<id>** — *<user story title>*
+**Issue #162** — *As a logged-in user, I want my profile/settings page to load and save my own account data so I can manage my preferences with confidence.*
 
 **Acceptance Criteria:**
-- <criterion 1>
-- <criterion 2>
-- <criterion 3>
+- Settings page loads account/profile fields for the signed-in user.
+- Saving profile/settings updates persisted backend data.
+- Updated values are reflected on subsequent page loads.
+- Password change flow updates credentials and invalid old credentials fail login.
 
 ### Test Cases
 
 | Field | Details |
 |---|---|
-| **TC-XX** | <test case name> |
-| Preconditions | <what must be true first> |
-| Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result | <expected behavior> |
-| Actual result | <actual behavior> |
-| **Pass / Fail** | **Pass/Fail** |
+| **TC-01** | Load settings for a valid user returns full settings object |
+| Preconditions | Deployed API is reachable; user ID 1 exists |
+| Steps to reproduce / input | 1. `GET https://hawksrfit.tech/api/users/1/settings` |
+| Expected result | `200` with a JSON object containing all settings fields (themeMode, units, profileVisibility, etc.) |
+| Actual result | `200` with `{"id":1,"userId":1,"themeMode":"LIGHT","units":"IMPERIAL","profileVisibility":"FRIENDS",...}` |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-02** | Update units setting and verify persistence on re-fetch |
+| Preconditions | Deployed API is reachable; user ID 1 exists |
+| Steps to reproduce / input | 1. `PATCH https://hawksrfit.tech/api/users/1/settings`<br>2. Payload: `{"units":"METRIC"}`<br>3. `GET https://hawksrfit.tech/api/users/1/settings` |
+| Expected result | PATCH returns `200` with updated units; subsequent GET reflects `"units":"METRIC"` |
+| Actual result | PATCH returned `200` with `"units":"METRIC"`; GET confirmed the updated value persisted |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-03** *(Negative)* | Update settings with an invalid themeMode value returns validation error |
+| Preconditions | Deployed API is reachable |
+| Steps to reproduce / input | 1. `PATCH https://hawksrfit.tech/api/users/1/settings`<br>2. Payload: `{"themeMode":"INVALID_VALUE"}` |
+| Expected result | `400` with a clear error describing valid themeMode options |
+| Actual result | `400` with `{"error":"themeMode must be one of LIGHT, DARK, or SYSTEM."}` |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-04** *(Negative)* | Change password with incorrect current password returns 401 |
+| Preconditions | Deployed API is reachable; user ID 1 exists |
+| Steps to reproduce / input | 1. `POST https://hawksrfit.tech/api/users/1/change-password`<br>2. Payload: `{"currentPassword":"wrongpassword123!","newPassword":"NewPass123456!","confirmPassword":"NewPass123456!"}` |
+| Expected result | `401` indicating the current password is wrong |
+| Actual result | `401` with `{"error":"Current password is incorrect."}` |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-05** *(Negative)* | Unauthenticated request to read another user's settings should be rejected |
+| Preconditions | Deployed API is reachable; no auth token provided |
+| Steps to reproduce / input | 1. `GET https://hawksrfit.tech/api/users/1/settings` with no Authorization header |
+| Expected result | `401` — settings belong to a specific user and should require a valid session |
+| Actual result | `200` with full settings data returned to an unauthenticated caller |
+| **Pass / Fail** | **Fail** |
+
+| Field | Details |
+|---|---|
+| **TC-06** *(Negative)* | Unauthenticated request to overwrite another user's settings should be rejected |
+| Preconditions | Deployed API is reachable; no auth token provided |
+| Steps to reproduce / input | 1. `PATCH https://hawksrfit.tech/api/users/1/settings`<br>2. Payload: `{"themeMode":"DARK"}` with no Authorization header |
+| Expected result | `401` — modifying another user's settings must require authentication |
+| Actual result | `200` — settings updated successfully with no auth check |
+| **Pass / Fail** | **Fail** |
