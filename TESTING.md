@@ -68,27 +68,71 @@
 
 ---
 
-## Team Member 2 - Template
+## Team Member 2 - James Bostick
 
-### User Story Under Test
+### User Story Enter PR From Profile Page
 
-**Issue #<id>** — *<user story title>*
+**Issue #40** — *As a registered user, I want to enter my new PRs from the Profile Page.*
 
 **Acceptance Criteria:**
-- <criterion 1>
-- <criterion 2>
-- <criterion 3>
+- If the user is on the Profile page, they can enter a PR using a drop-down menu and an input menu then the system sends their PR to the database and displays it
+- If the Enter PR screen fails to load, when the user clicks the PR button, then the system displays an error message and remains on the Profile page.
 
 ### Test Cases
 
 | Field | Details |
 |---|---|
-| **TC-XX** | <test case name> |
-| Preconditions | <what must be true first> |
-| Steps to reproduce / input | 1. <step 1><br>2. <step 2><br>3. <step 3> |
-| Expected result | <expected behavior> |
-| Actual result | <actual behavior> |
-| **Pass / Fail** | **Pass/Fail** |
+| **TC-01** | Entering Negative number should return Invalid Number error |
+| Preconditions | User is Signed In |
+| Steps to reproduce / input | 1.`Select any category`<br>2.`Insert Negative number`<br>3.`Press Save PR Button` |
+| Expected result | Error: Invalid Number |
+| Actual result | `PR Successfully Saved` |
+| **Pass / Fail** | **Fail** |
+
+| Field | Details |
+|---|---|
+| **TC-02** | Entering Large Numbers Should Return Invalid Number error |
+| Preconditions | User is Signed in |
+| Steps to reproduce / input | 1. `Select PR Box`<br>2.`Insert large number suck as 10000`<br>3.`Press Save PR` |
+| Expected result | Invalid Number Error |
+| Actual result | `Saved PR` |
+| **Pass / Fail** | **Fail** |
+
+| Field | Details |
+|---|---|
+| **TC-03** | Insert New Squat PR |
+| Preconditions | User Logged In |
+| Steps to reproduce / input | 1. `Select Squat Category`<br>2. `Enter Number 215`<br>3. `Press Save PR button` |
+| Expected result | System Saves PR |
+| Actual result | `PR Saved Successfully` |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-04** | Insert New Deadlift PR |
+| Preconditions | User Logged In |
+| Steps to reproduce / input | 1. `Select Deadlift Category`<br>2. `Enter Number 300`<br>3. `Press Save PR button` |
+| Expected result | System Saves PR |
+| Actual result | `PR Saved Successfully` |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-05** | User Attempts To Use Special Character |
+| Preconditions | User Logged In |
+| Steps to reproduce / input | 1. `Select PR Box`<br>2. `Attempt to type any Special Character`|
+| Expected result | No Character Typed |
+| Actual result | No Character Typed |
+| **Pass / Fail** | **Pass** |
+
+| Field | Details |
+|---|---|
+| **TC-06** | User Attempts to Enter Empty PR |
+| Preconditions | User Logged in |
+| Steps to reproduce / input | 1. `Select Any Category`<br>2.`Press Save PR Button` |
+| Expected result | Error Message Saying Please Enter A Valid Number |
+| Actual result | `Error Message Saying Please Enter A Valid Number` |
+| **Pass / Fail** | **Pass** |
 
 ---
 
